@@ -151,11 +151,28 @@ footer b{color:#fff}
 footer .who{display:flex;gap:28px;flex-wrap:wrap}
 footer .who small{display:block;color:#93a3cc}
 footer p{max-width:52ch;margin:0}
+
+/* bölüm başlıkları: kaydırınca üste yapışır, içerik altına akar, bölüm bitince yenisi gelir */
+.chap{position:relative}
+.chap-h{position:sticky;top:64px;z-index:3;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px)}
+.chap-h::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--paper),transparent);pointer-events:none}
+.chap-h .in{display:flex;align-items:baseline;gap:14px;padding:14px 0 12px;border-bottom:2px solid var(--line);position:relative}
+.chap-h .n{font:800 15px/1 "Alegreya Sans",sans-serif;color:var(--c,var(--e1));min-width:34px}
+.chap-h h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;margin:0}
+.chap-h .bar2{position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--c,var(--e1))}
+.chap-h p{margin:0 0 0 auto;color:var(--soft);font-size:15px;max-width:40ch;text-align:right}
+.chap-b{padding:26px 0 56px}
+.article .chap-h h2{margin:0}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){.chap-h p{display:none}.era-side{position:sticky;top:120px;z-index:2;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);padding:8px 0 8px 14px}.era-side p{display:none}.era-side h3{font-size:22px;margin:2px 0 0}}
+@media (min-width:901px){.era-side{top:150px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 @media (max-width:900px){
  .hero .wrap{grid-template-columns:1fr;padding-top:44px;gap:0}
  .medal-ring{position:absolute;right:-120px;top:-30px;width:330px;opacity:.16}
  .steps{grid-template-columns:1fr 1fr}
- .era{grid-template-columns:1fr;gap:16px}.era-side{position:static}
+ .era{grid-template-columns:1fr;gap:16px}.era-side{top:122px;z-index:4}
  .layout{grid-template-columns:1fr}
  aside .box{position:static}
  .credit{grid-template-columns:1fr}
